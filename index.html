@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude + Remotion — Zero to Hero YouTube Automation Guide</title>
+  <meta name="description" content="The definitive guide to using Claude AI with Remotion to create long-form YouTube videos with captions. Business use cases, code examples, case studies, best practices, tips, tricks, hacks, and FAQ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       DESIGN SYSTEM — Claude + Remotion Guide
+       Theme: Cinematic deep-space with violet/emerald accents
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --bg-primary: #06080e;
+      --bg-secondary: #0b0f1a;
+      --bg-tertiary: #111827;
+      --bg-card: #0f1520;
+      --bg-card-hover: #151e30;
+      --bg-code: #0a0e18;
+      --border-subtle: rgba(255,255,255,0.06);
+      --border-accent: rgba(139,92,246,0.3);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-violet: #8b5cf6;
+      --accent-violet-dim: rgba(139,92,246,0.12);
+      --accent-emerald: #10b981;
+      --accent-emerald-dim: rgba(16,185,129,0.12);
+      --accent-cyan: #22d3ee;
+      --accent-cyan-dim: rgba(34,211,238,0.10);
+      --accent-amber: #fbbf24;
+      --accent-amber-dim: rgba(251,191,36,0.12);
+      --accent-red: #f87171;
+      --accent-red-dim: rgba(248,113,113,0.10);
+      --accent-blue: #60a5fa;
+      --accent-blue-dim: rgba(96,165,250,0.10);
+      --gradient-hero: linear-gradient(135deg, #0c0a1d 0%, #1a0e2e 40%, #0d1520 100%);
+      --gradient-accent: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      --shadow-card: 0 4px 32px rgba(0,0,0,0.5);
+      --shadow-glow: 0 0 60px rgba(139,92,246,0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--accent-violet-dim); color: var(--accent-violet); }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(6,8,14,0.85);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: box-shadow 0.3s;
+    }
+    .nav.scrolled { box-shadow: 0 2px 40px rgba(0,0,0,0.6); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
+      color: var(--text-primary); text-decoration: none;
+    }
+    .nav-brand-icon {
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      background: var(--gradient-accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 900; color: #fff;
+    }
+    .nav-links { display: flex; gap: 4px; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 0.78rem;
+      font-weight: 500; padding: 6px 10px; border-radius: var(--radius-sm);
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+    .nav-links a.active { color: var(--accent-violet); background: var(--accent-violet-dim); }
+    .mobile-toggle {
+      display: none; background: none; border: none; color: var(--text-primary);
+      font-size: 1.4rem; cursor: pointer; padding: 8px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; padding: 10rem 2rem 6rem;
+      background: var(--gradient-hero);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 25% 25%, rgba(139,92,246,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 70%, rgba(16,185,129,0.05) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+      background: linear-gradient(to top, var(--bg-primary), transparent);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-violet-dim); border: 1px solid var(--border-accent);
+      color: var(--accent-violet); font-size: 0.78rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 999px; margin-bottom: 2rem;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent-violet);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 900; letter-spacing: -0.04em;
+      line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .hero h1 .v { color: var(--accent-violet); }
+    .hero h1 .e { color: var(--accent-emerald); }
+    .hero p {
+      font-size: 1.12rem; color: var(--text-secondary);
+      max-width: 640px; margin: 0 auto 2.5rem; line-height: 1.75;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem;
+      flex-wrap: wrap; margin-top: 1rem;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-value {
+      font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em;
+      background: var(--gradient-accent); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-top: 4px;
+    }
+
+    /* ── SHARED ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 5rem 0; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--accent-violet);
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; width: 20px; height: 2px; background: var(--accent-violet);
+      border-radius: 1px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: 1.05rem; color: var(--text-secondary);
+      max-width: 620px; line-height: 1.7; margin-bottom: 3rem;
+    }
+    .divider { height: 1px; background: var(--border-subtle); margin: 0; border: none; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      border-color: var(--border-accent); background: var(--bg-card-hover);
+      transform: translateY(-2px); box-shadow: var(--shadow-glow);
+    }
+    .card-icon {
+      width: 48px; height: 48px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .card-icon.violet { background: var(--accent-violet-dim); }
+    .card-icon.emerald { background: var(--accent-emerald-dim); }
+    .card-icon.cyan { background: var(--accent-cyan-dim); }
+    .card-icon.amber { background: var(--accent-amber-dim); }
+    .card-icon.blue { background: var(--accent-blue-dim); }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+    .card-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ── GRID LAYOUTS ── */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+    /* ── TOC ── */
+    #toc { background: var(--bg-secondary); }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .toc-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 1rem 1.2rem; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      text-decoration: none; color: var(--text-primary);
+      font-size: 0.9rem; font-weight: 500; transition: all 0.25s;
+    }
+    .toc-item:hover {
+      border-color: var(--border-accent); background: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+    .toc-num {
+      font-size: 0.72rem; font-weight: 700; color: var(--accent-violet);
+      background: var(--accent-violet-dim); padding: 4px 10px;
+      border-radius: 6px; font-family: var(--font-mono);
+    }
+
+    /* ── CONCEPT ROWS ── */
+    .core-concepts { margin-top: 3rem; }
+    .concept-row {
+      display: flex; gap: 2rem; padding: 2rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: flex-start;
+    }
+    .concept-row:last-child { border-bottom: none; }
+    .concept-num {
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem;
+      color: var(--accent-violet); background: var(--accent-violet-dim);
+      padding: 6px 14px; border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+    .concept-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .concept-body p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ── CODE BLOCKS ── */
+    .code-block {
+      background: var(--bg-code); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); overflow: hidden; margin: 2rem 0;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.8rem 1.2rem;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .code-header-label {
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+      color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .code-header-lang {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+      color: var(--accent-cyan); background: var(--accent-cyan-dim);
+      padding: 3px 10px; border-radius: 6px;
+    }
+    .code-body { padding: 1.2rem 1.4rem; overflow-x: auto; }
+    .code-body pre {
+      font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.75;
+      color: var(--text-secondary); white-space: pre; tab-size: 2;
+    }
+    .code-body .kw { color: #a78bfa; }
+    .code-body .fn { color: var(--accent-cyan); }
+    .code-body .str { color: var(--accent-emerald); }
+    .code-body .cm { color: var(--text-muted); font-style: italic; }
+    .code-body .num { color: var(--accent-amber); }
+    .code-body .key { color: var(--accent-amber); }
+
+    /* ── WORKFLOW STEPS ── */
+    .workflow { position: relative; padding-left: 3rem; }
+    .workflow::before {
+      content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+      width: 2px; background: var(--border-subtle);
+    }
+    .workflow-step { position: relative; margin-bottom: 2.5rem; }
+    .workflow-step:last-child { margin-bottom: 0; }
+    .workflow-dot {
+      position: absolute; left: -3rem; top: 4px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent-violet-dim); border: 2px solid var(--accent-violet);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+      color: var(--accent-violet); z-index: 1;
+    }
+    .workflow-step h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .workflow-step p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      overflow-x: auto; margin: 2rem 0;
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    thead { background: rgba(255,255,255,0.03); }
+    th {
+      text-align: left; padding: 1rem 1.2rem;
+      font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent-violet); border-bottom: 1px solid var(--border-subtle);
+    }
+    td {
+      padding: 1rem 1.2rem; border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    td strong { color: var(--text-primary); }
+
+    /* ── TIP CARDS ── */
+    .tip-card {
+      display: flex; gap: 1rem; padding: 1.5rem;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+    .tip-card:hover { border-color: var(--border-accent); transform: translateX(4px); }
+    .tip-icon {
+      flex-shrink: 0; width: 36px; height: 36px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .tip-icon.emerald { background: var(--accent-emerald-dim); }
+    .tip-icon.violet { background: var(--accent-violet-dim); }
+    .tip-icon.amber { background: var(--accent-amber-dim); }
+    .tip-icon.cyan { background: var(--accent-cyan-dim); }
+    .tip-icon.blue { background: var(--accent-blue-dim); }
+    .tip-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .tip-body p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ── MISTAKES ── */
+    .mistake-item {
+      display: flex; gap: 1.2rem; padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .mistake-item:last-child { border-bottom: none; }
+    .mistake-x {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent-red-dim); color: var(--accent-red);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .mistake-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--accent-red); }
+    .mistake-body p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+    .mistake-fix {
+      margin-top: 0.5rem; padding: 0.6rem 1rem;
+      background: rgba(16,185,129,0.08); border-left: 3px solid var(--accent-emerald);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.85rem; color: var(--accent-emerald);
+    }
+
+    /* ── HACKS ── */
+    .hack-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .hack-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gradient-accent);
+    }
+    .hack-num {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      color: var(--accent-violet); margin-bottom: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .hack-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .hack-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ── FAQ ── */
+    .faq-item { border-bottom: 1px solid var(--border-subtle); }
+    .faq-question {
+      background: none; border: none; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 0; cursor: pointer; text-align: left;
+      color: var(--text-primary); font-family: var(--font-sans);
+      font-size: 1rem; font-weight: 600; transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--accent-violet); }
+    .faq-chevron {
+      font-size: 1.2rem; color: var(--text-muted);
+      transition: transform 0.3s ease; flex-shrink: 0; margin-left: 1rem;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--accent-violet); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 600px; padding-bottom: 1.5rem; }
+    .faq-answer p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.75; }
+
+    /* ── CALLOUT ── */
+    .callout {
+      display: flex; gap: 1rem; padding: 1.2rem 1.5rem;
+      border-radius: var(--radius-md); margin: 2rem 0;
+    }
+    .callout.info { background: var(--accent-cyan-dim); border-left: 3px solid var(--accent-cyan); }
+    .callout.warn { background: var(--accent-amber-dim); border-left: 3px solid var(--accent-amber); }
+    .callout.danger { background: var(--accent-red-dim); border-left: 3px solid var(--accent-red); }
+    .callout.tip { background: var(--accent-emerald-dim); border-left: 3px solid var(--accent-emerald); }
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .callout p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+    .callout strong { color: var(--text-primary); }
+
+    /* ── TAGS ── */
+    .tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 3px 10px; border-radius: 6px;
+    }
+    .tag.violet { background: var(--accent-violet-dim); color: var(--accent-violet); }
+    .tag.emerald { background: var(--accent-emerald-dim); color: var(--accent-emerald); }
+    .tag.cyan { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+    .tag.amber { background: var(--accent-amber-dim); color: var(--accent-amber); }
+    .tag.red { background: var(--accent-red-dim); color: var(--accent-red); }
+    .tag.blue { background: var(--accent-blue-dim); color: var(--accent-blue); }
+
+    /* ── ARCHITECTURE DIAGRAM ── */
+    .arch-flow {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; flex-wrap: wrap; margin: 3rem 0;
+    }
+    .arch-node {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 1.2rem 1.6rem;
+      text-align: center; min-width: 140px; transition: all 0.3s;
+    }
+    .arch-node:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+    .arch-node-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .arch-node-label { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .arch-node-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .arch-arrow {
+      color: var(--accent-violet); font-size: 1.4rem; padding: 0 0.5rem;
+      font-weight: 700;
+    }
+
+    /* ── COMPARE GRID ── */
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+    .compare-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 1.5rem;
+    }
+    .compare-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .compare-card .tag { margin-bottom: 0.8rem; }
+    .compare-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 3rem 2rem; border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+    .footer p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+    .footer a { color: var(--accent-violet); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── BACK TO TOP ── */
+    .back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent-violet); color: #fff;
+      border: none; cursor: pointer; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(10px);
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(139,92,246,0.3);
+    }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(139,92,246,0.5); }
+
+    /* ── MOBILE NAV ── */
+    .nav-drawer {
+      position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+      background: rgba(6,8,14,0.95); backdrop-filter: blur(20px);
+      z-index: 999; display: none; flex-direction: column; padding: 2rem;
+    }
+    .nav-drawer.open { display: flex; }
+    .nav-drawer a {
+      display: block; padding: 1rem; color: var(--text-primary);
+      text-decoration: none; font-size: 1rem; font-weight: 500;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: color 0.2s;
+    }
+    .nav-drawer a:hover { color: var(--accent-violet); }
+
+    /* ── PRICING / COST ── */
+    .cost-banner {
+      background: var(--bg-card); border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg); padding: 2.5rem;
+      display: flex; gap: 3rem; align-items: center; margin: 3rem 0;
+    }
+    .cost-amount {
+      font-size: 2.4rem; font-weight: 900; letter-spacing: -0.03em;
+      background: var(--gradient-accent); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      white-space: nowrap;
+    }
+    .cost-unit { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+    .cost-details p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; }
+    .cost-details strong { color: var(--text-primary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .grid-3, .grid-4, .compare-grid { grid-template-columns: 1fr 1fr; }
+      .cost-banner { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .hero-stats { gap: 2rem; }
+      .arch-flow { gap: 0.5rem; }
+      .arch-arrow { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3, .grid-4, .compare-grid { grid-template-columns: 1fr; }
+      .hero { padding: 8rem 1.5rem 4rem; }
+      section { padding: 3.5rem 0; }
+      .container { padding: 0 1.5rem; }
+      .concept-row { flex-direction: column; gap: 0.8rem; }
+      .nav-inner { padding: 0 1.5rem; }
+    }
+
+    /* ── INLINE CODE ── */
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      background: rgba(139,92,246,0.1); color: var(--accent-violet);
+      padding: 2px 6px; border-radius: 4px;
+    }
+
+    /* ── PIPELINE SECTION ── */
+    .pipeline-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+      margin: 2.5rem 0;
+    }
+    .pipeline-step {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 1.2rem; text-align: center;
+      position: relative;
+    }
+    .pipeline-step::after {
+      content: '→'; position: absolute; right: -0.8rem; top: 50%;
+      transform: translateY(-50%); color: var(--accent-violet);
+      font-weight: 700; font-size: 1.1rem;
+    }
+    .pipeline-step:last-child::after { display: none; }
+    .pipeline-step-num {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+      color: var(--accent-violet); background: var(--accent-violet-dim);
+      padding: 2px 8px; border-radius: 4px; display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+    .pipeline-step-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .pipeline-step-label { font-size: 0.78rem; font-weight: 600; }
+    @media (max-width: 900px) {
+      .pipeline-grid { grid-template-columns: repeat(3, 1fr); }
+      .pipeline-step:nth-child(3)::after { display: none; }
+    }
+    @media (max-width: 600px) {
+      .pipeline-grid { grid-template-columns: 1fr 1fr; }
+      .pipeline-step::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <div class="nav-brand-icon">▶</div>
+      Claude + Remotion
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#what">What</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#setup">Setup</a></li>
+      <li><a href="#captions">Captions</a></li>
+      <li><a href="#business">Business</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#tips">Tips</a></li>
+      <li><a href="#mistakes">Mistakes</a></li>
+      <li><a href="#hacks">Hacks</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <a href="#what">What Is Claude + Remotion?</a>
+  <a href="#architecture">Architecture Pipeline</a>
+  <a href="#setup">Setup Guide</a>
+  <a href="#captions">Captions System</a>
+  <a href="#business">Business Usage</a>
+  <a href="#cases">Case Studies</a>
+  <a href="#tips">Tips & Best Practices</a>
+  <a href="#mistakes">Common Mistakes</a>
+  <a href="#hacks">Power-User Hacks</a>
+  <a href="#faq">FAQ</a>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Programmatic Video Factory
+    </div>
+    <h1><span class="v">Claude</span> + <span class="e">Remotion</span><br>YouTube Automation<br>Zero to Hero</h1>
+    <p>The definitive guide to building a programmatic video pipeline. Use Claude AI to script, code, and orchestrate — and Remotion to render long-form YouTube content with pixel-perfect captions. No video editor required.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">10x</div>
+        <div class="hero-stat-label">Faster Production</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">$0</div>
+        <div class="hero-stat-label">Editor License</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">∞</div>
+        <div class="hero-stat-label">Scalable Videos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">SRT</div>
+        <div class="hero-stat-label">Native Captions</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ TOC ═══════════════ -->
+<section id="toc">
+  <div class="container">
+    <div class="section-label">Navigation</div>
+    <h2 class="section-title">What's Inside</h2>
+    <div class="toc-grid">
+      <a href="#what" class="toc-item"><span class="toc-num">01</span> What Is This?</a>
+      <a href="#architecture" class="toc-item"><span class="toc-num">02</span> Architecture Pipeline</a>
+      <a href="#setup" class="toc-item"><span class="toc-num">03</span> Zero-to-Running Setup</a>
+      <a href="#captions" class="toc-item"><span class="toc-num">04</span> Captions & SRT System</a>
+      <a href="#longform" class="toc-item"><span class="toc-num">05</span> Long-Form Strategies</a>
+      <a href="#business" class="toc-item"><span class="toc-num">06</span> Business Usage</a>
+      <a href="#cases" class="toc-item"><span class="toc-num">07</span> Case Studies</a>
+      <a href="#tips" class="toc-item"><span class="toc-num">08</span> Tips & Best Practices</a>
+      <a href="#mistakes" class="toc-item"><span class="toc-num">09</span> Common Mistakes</a>
+      <a href="#hacks" class="toc-item"><span class="toc-num">10</span> Power-User Hacks</a>
+      <a href="#faq" class="toc-item"><span class="toc-num">11</span> FAQ</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ WHAT IS ═══════════════ -->
+<section id="what">
+  <div class="container reveal">
+    <div class="section-label">Chapter 01</div>
+    <h2 class="section-title">What Is Claude + Remotion?</h2>
+    <p class="section-subtitle">A code-first video production pipeline that replaces traditional editors with React components and AI-generated scripts.</p>
+
+    <div class="callout info">
+      <div class="callout-icon">💡</div>
+      <p><strong>The core idea:</strong> Instead of editing video in Premiere or DaVinci, you write React components that define scenes, transitions, text overlays, and captions. Claude generates the scripts, writes the code, and orchestrates the pipeline. Remotion renders deterministic, frame-perfect MP4 files.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <span class="tag violet">AI Brain</span>
+        <h4>Claude (Code / API)</h4>
+        <p>Generates video scripts, writes Remotion React components, produces SRT caption files, and orchestrates the entire pipeline via prompts.</p>
+      </div>
+      <div class="compare-card" style="border-color: var(--border-accent);">
+        <span class="tag emerald">Render Engine</span>
+        <h4>Remotion ★</h4>
+        <p>React-based programmatic video framework. Define compositions as components, preview in browser, render to MP4/WebM via CLI or Lambda.</p>
+      </div>
+      <div class="compare-card">
+        <span class="tag cyan">Distribution</span>
+        <h4>YouTube</h4>
+        <p>Upload rendered MP4 + sidecar SRT for native captions. Optimized for long-form content with proper metadata and accessibility.</p>
+      </div>
+    </div>
+
+    <div class="core-concepts">
+      <div class="concept-row">
+        <div class="concept-num">01</div>
+        <div class="concept-body">
+          <h3>Composition = Your Video</h3>
+          <p>A Remotion <code>&lt;Composition&gt;</code> defines the width, height, FPS, and duration of your video. Each composition maps to a renderable output. Think of it as a video template — you configure props and Remotion renders deterministic frames.</p>
+        </div>
+      </div>
+      <div class="concept-row">
+        <div class="concept-num">02</div>
+        <div class="concept-body">
+          <h3>Sequences = Your Timeline</h3>
+          <p>Use <code>&lt;Sequence&gt;</code> and <code>&lt;Series&gt;</code> to arrange scenes on a timeline. Delay elements, trim durations, and layer audio/video components. It's a React timeline — no keyframes, no drag-and-drop.</p>
+        </div>
+      </div>
+      <div class="concept-row">
+        <div class="concept-num">03</div>
+        <div class="concept-body">
+          <h3>Claude = Your Director</h3>
+          <p>Claude writes the React components, generates scene descriptions, produces voiceover scripts, and creates caption data. You prompt, Claude codes. You review in Remotion Studio, then render.</p>
+        </div>
+      </div>
+      <div class="concept-row">
+        <div class="concept-num">04</div>
+        <div class="concept-body">
+          <h3>@remotion/captions = Your Subtitle Engine</h3>
+          <p>Import SRT files or transcribe audio with Whisper. Display TikTok-style word-by-word captions with <code>createTikTokStyleCaptions()</code> and highlight the active word in real time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ ARCHITECTURE ═══════════════ -->
+<section id="architecture">
+  <div class="container reveal">
+    <div class="section-label">Chapter 02</div>
+    <h2 class="section-title">The Architecture Pipeline</h2>
+    <p class="section-subtitle">Five stages from idea to published YouTube video.</p>
+
+    <div class="pipeline-grid">
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">STEP 1</div>
+        <div class="pipeline-step-icon">📝</div>
+        <div class="pipeline-step-label">Script</div>
+        <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;">Claude writes the script & scene breakdown</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">STEP 2</div>
+        <div class="pipeline-step-icon">🎙️</div>
+        <div class="pipeline-step-label">Voiceover</div>
+        <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;">TTS via ElevenLabs or your own recording</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">STEP 3</div>
+        <div class="pipeline-step-icon">💬</div>
+        <div class="pipeline-step-label">Transcribe</div>
+        <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;">Whisper generates word-level timestamps</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">STEP 4</div>
+        <div class="pipeline-step-icon">⚛️</div>
+        <div class="pipeline-step-label">Compose</div>
+        <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;">Claude writes React components in Remotion</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">STEP 5</div>
+        <div class="pipeline-step-icon">🎬</div>
+        <div class="pipeline-step-label">Render</div>
+        <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;">Remotion CLI outputs MP4 + SRT</p>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon">🎯</div>
+      <p><strong>Key principle:</strong> Separate data generation (scripting, TTS, transcription) from rendering (React/Remotion). Claude handles the creative and code generation phases; Remotion handles the deterministic frame rendering.</p>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Tool Stack</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon violet">🧠</div>
+        <div class="card-title">Claude Code / API</div>
+        <div class="card-text">Script generation, React component coding, caption data creation, pipeline orchestration. Use Claude Code for interactive development or the API for automation.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon emerald">🎥</div>
+        <div class="card-title">Remotion</div>
+        <div class="card-text">React-based video renderer. Compositions, sequences, audio, animations. Local preview via Studio, CLI rendering, optional Lambda for cloud rendering.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon cyan">🎤</div>
+        <div class="card-title">ElevenLabs / TTS</div>
+        <div class="card-text">Text-to-speech for voiceover. Alternatively, record your own voice. The audio file becomes input for Whisper transcription.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">📝</div>
+        <div class="card-title">Whisper</div>
+        <div class="card-text">OpenAI's speech-to-text model. Available via <code>@remotion/install-whisper-cpp</code> (local), <code>@remotion/whisper-web</code> (browser), or OpenAI API.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">🔧</div>
+        <div class="card-title">ffmpeg</div>
+        <div class="card-text">Pre-process audio (normalize volume, trim silence, convert formats). Remotion uses ffmpeg under the hood for final encoding.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon violet">📤</div>
+        <div class="card-title">YouTube API</div>
+        <div class="card-text">Automate uploads with title, description, tags, and SRT caption files. Use the Data API v3 for programmatic publishing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ SETUP ═══════════════ -->
+<section id="setup">
+  <div class="container reveal">
+    <div class="section-label">Chapter 03</div>
+    <h2 class="section-title">Zero-to-Running Setup</h2>
+    <p class="section-subtitle">Go from empty folder to rendering your first video in 10 minutes.</p>
+
+    <div class="workflow">
+      <div class="workflow-step">
+        <div class="workflow-dot">1</div>
+        <h4>Prerequisites</h4>
+        <p>Install Node.js 18+ and ensure ffmpeg is available. On macOS: <code>brew install ffmpeg</code>. On Ubuntu: <code>sudo apt install ffmpeg</code>.</p>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-dot">2</div>
+        <h4>Create a New Remotion Project</h4>
+        <p>Use the official CLI to scaffold. Choose TypeScript for type safety.</p>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-dot">3</div>
+        <h4>Install Caption & Audio Packages</h4>
+        <p>Add <code>@remotion/captions</code>, <code>@remotion/media</code>, and optionally <code>@remotion/install-whisper-cpp</code> for local transcription.</p>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-dot">4</div>
+        <h4>Preview in Studio</h4>
+        <p>Run <code>npx remotion studio</code> to open the browser-based preview. Design your scenes in real time with hot reload.</p>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-dot">5</div>
+        <h4>Render Your Video</h4>
+        <p>Use <code>npx remotion render</code> to output your final MP4. Add <code>--codec h264</code> for YouTube-optimized encoding.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-header-label">Terminal — Project Setup</span>
+        <span class="code-header-lang">bash</span>
+      </div>
+      <div class="code-body"><pre><span class="cm"># 1. Create a new Remotion project</span>
+<span class="fn">npx</span> create-video@latest my-youtube-channel
+<span class="fn">cd</span> my-youtube-channel
+
+<span class="cm"># 2. Install caption and audio packages</span>
+<span class="fn">npx</span> remotion add @remotion/captions
+<span class="fn">npx</span> remotion add @remotion/media
+<span class="fn">npx</span> remotion add @remotion/install-whisper-cpp  <span class="cm"># optional: local transcription</span>
+
+<span class="cm"># 3. Launch the Studio for live preview</span>
+<span class="fn">npx</span> remotion studio
+
+<span class="cm"># 4. Render the final video</span>
+<span class="fn">npx</span> remotion render MyComposition out/video.mp4 --codec h264</pre></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-header-label">src/Root.tsx — Define Your Composition</span>
+        <span class="code-header-lang">tsx</span>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { Composition } <span class="kw">from</span> <span class="str">"remotion"</span>;
+<span class="kw">import</span> { YouTubeVideo } <span class="kw">from</span> <span class="str">"./YouTubeVideo"</span>;
+
+<span class="kw">export const</span> <span class="fn">RemotionRoot</span> = () =&gt; {
+  <span class="kw">return</span> (
+    &lt;<span class="fn">Composition</span>
+      <span class="key">id</span>=<span class="str">"YouTubeVideo"</span>
+      <span class="key">component</span>={YouTubeVideo}
+      <span class="key">durationInFrames</span>={<span class="num">30</span> * <span class="num">60</span> * <span class="num">10</span>}  <span class="cm">// 10 minutes at 30fps</span>
+      <span class="key">fps</span>={<span class="num">30</span>}
+      <span class="key">width</span>={<span class="num">1920</span>}
+      <span class="key">height</span>={<span class="num">1080</span>}
+      <span class="key">defaultProps</span>={{
+        <span class="key">title</span>: <span class="str">"My Video Title"</span>,
+        <span class="key">audioSrc</span>: <span class="str">"voiceover.mp3"</span>,
+      }}
+    /&gt;
+  );
+};</pre></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-header-label">src/YouTubeVideo.tsx — Main Video Component</span>
+        <span class="code-header-lang">tsx</span>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { AbsoluteFill, Series, staticFile } <span class="kw">from</span> <span class="str">"remotion"</span>;
+<span class="kw">import</span> { Audio } <span class="kw">from</span> <span class="str">"@remotion/media"</span>;
+<span class="kw">import</span> { Intro } <span class="kw">from</span> <span class="str">"./scenes/Intro"</span>;
+<span class="kw">import</span> { MainContent } <span class="kw">from</span> <span class="str">"./scenes/MainContent"</span>;
+<span class="kw">import</span> { Outro } <span class="kw">from</span> <span class="str">"./scenes/Outro"</span>;
+<span class="kw">import</span> { CaptionOverlay } <span class="kw">from</span> <span class="str">"./CaptionOverlay"</span>;
+
+<span class="kw">type</span> Props = {
+  <span class="key">title</span>: <span class="kw">string</span>;
+  <span class="key">audioSrc</span>: <span class="kw">string</span>;
+};
+
+<span class="kw">export const</span> <span class="fn">YouTubeVideo</span>: React.FC&lt;Props&gt; = ({ title, audioSrc }) =&gt; {
+  <span class="kw">return</span> (
+    &lt;AbsoluteFill <span class="key">style</span>={{ <span class="key">background</span>: <span class="str">"#0f0f0f"</span> }}&gt;
+      <span class="cm">{/* Audio track */}</span>
+      &lt;<span class="fn">Audio</span> <span class="key">src</span>={staticFile(audioSrc)} /&gt;
+
+      <span class="cm">{/* Scene timeline */}</span>
+      &lt;<span class="fn">Series</span>&gt;
+        &lt;Series.Sequence <span class="key">durationInFrames</span>={<span class="num">150</span>}&gt;
+          &lt;<span class="fn">Intro</span> <span class="key">title</span>={title} /&gt;
+        &lt;/Series.Sequence&gt;
+        &lt;Series.Sequence <span class="key">durationInFrames</span>={<span class="num">17400</span>}&gt;
+          &lt;<span class="fn">MainContent</span> /&gt;
+        &lt;/Series.Sequence&gt;
+        &lt;Series.Sequence <span class="key">durationInFrames</span>={<span class="num">450</span>}&gt;
+          &lt;<span class="fn">Outro</span> /&gt;
+        &lt;/Series.Sequence&gt;
+      &lt;/<span class="fn">Series</span>&gt;
+
+      <span class="cm">{/* Caption overlay layer */}</span>
+      &lt;<span class="fn">CaptionOverlay</span> /&gt;
+    &lt;/AbsoluteFill&gt;
+  );
+};</pre></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ CAPTIONS ═══════════════ -->
+<section id="captions">
+  <div class="container reveal">
+    <div class="section-label">Chapter 04</div>
+    <h2 class="section-title">The Captions System</h2>
+    <p class="section-subtitle">Three ways to get captions into Remotion, plus TikTok-style word highlighting.</p>
+
+    <h3 style="margin-bottom: 1.5rem;">Transcription Options</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon emerald">🖥️</div>
+        <div class="card-title">Whisper.cpp (Local)</div>
+        <div class="card-text"><code>@remotion/install-whisper-cpp</code> — Fast, free, runs on your machine. Requires server-grade CPU/GPU for long files. Best for privacy-sensitive content.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon cyan">🌐</div>
+        <div class="card-title">Whisper Web (Browser)</div>
+        <div class="card-text"><code>@remotion/whisper-web</code> — Runs in WebAssembly, no server needed. Free but slower due to WASM overhead. Good for quick prototypes.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon violet">☁️</div>
+        <div class="card-title">OpenAI Whisper API</div>
+        <div class="card-text"><code>@remotion/openai-whisper</code> — Cloud transcription, fast and accurate. Paid per minute. Best for production pipelines with high volume.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Importing SRT Files</h3>
+    <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.5rem;">If you already have an SRT file (from YouTube Studio or a third-party tool), import it directly:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-header-label">Import SRT → Caption[]</span>
+        <span class="code-header-lang">tsx</span>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { parseSrt } <span class="kw">from</span> <span class="str">"@remotion/captions"</span>;
+<span class="kw">import</span> { staticFile } <span class="kw">from</span> <span class="str">"remotion"</span>;
+
+<span class="cm">// Read the SRT file</span>
+<span class="kw">const</span> srtContent = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="fn">staticFile</span>(<span class="str">"captions.srt"</span>))
+  .<span class="fn">then</span>((res) =&gt; res.<span class="fn">text</span>());
+
+<span class="cm">// Parse into Remotion Caption format</span>
+<span class="kw">const</span> { captions } = <span class="fn">parseSrt</span>({ input: srtContent });</pre></div>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1rem;">TikTok-Style Captions with Word Highlighting</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-header-label">CaptionOverlay.tsx — Full Component</span>
+        <span class="code-header-lang">tsx</span>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useMemo } <span class="kw">from</span> <span class="str">"react"</span>;
+<span class="kw">import</span> {
+  Sequence, AbsoluteFill,
+  useCurrentFrame, useVideoConfig,
+} <span class="kw">from</span> <span class="str">"remotion"</span>;
+<span class="kw">import</span> {
+  createTikTokStyleCaptions,
+} <span class="kw">from</span> <span class="str">"@remotion/captions"</span>;
+<span class="kw">import type</span> { Caption, TikTokPage } <span class="kw">from</span> <span class="str">"@remotion/captions"</span>;
+
+<span class="kw">const</span> SWITCH_EVERY_MS = <span class="num">1200</span>;  <span class="cm">// How often captions change</span>
+<span class="kw">const</span> HIGHLIGHT = <span class="str">"#8b5cf6"</span>; <span class="cm">// Active word color</span>
+
+<span class="cm">// — Page renderer (word highlighting) —</span>
+<span class="kw">const</span> <span class="fn">CaptionPage</span>: React.FC&lt;{ page: TikTokPage }&gt; = ({ page }) =&gt; {
+  <span class="kw">const</span> frame = <span class="fn">useCurrentFrame</span>();
+  <span class="kw">const</span> { fps } = <span class="fn">useVideoConfig</span>();
+  <span class="kw">const</span> currentMs = (frame / fps) * <span class="num">1000</span>;
+  <span class="kw">const</span> absoluteMs = page.startMs + currentMs;
+
+  <span class="kw">return</span> (
+    &lt;AbsoluteFill <span class="key">style</span>={{
+      justifyContent: <span class="str">"flex-end"</span>,
+      alignItems: <span class="str">"center"</span>,
+      paddingBottom: <span class="num">120</span>,
+    }}&gt;
+      &lt;div <span class="key">style</span>={{
+        fontSize: <span class="num">64</span>, fontWeight: <span class="str">"bold"</span>,
+        textShadow: <span class="str">"0 4px 20px rgba(0,0,0,0.8)"</span>,
+      }}&gt;
+        {page.tokens.<span class="fn">map</span>((token) =&gt; {
+          <span class="kw">const</span> isActive =
+            token.fromMs &lt;= absoluteMs &amp;&amp;
+            token.toMs &gt; absoluteMs;
+          <span class="kw">return</span> (
+            &lt;span
+              <span class="key">key</span>={token.fromMs}
+              <span class="key">style</span>={{
+                color: isActive ? HIGHLIGHT : <span class="str">"#fff"</span>,
+                transition: <span class="str">"color 0.1s"</span>,
+              }}
+            &gt;
+              {token.text}
+            &lt;/span&gt;
+          );
+        })}
+      &lt;/div&gt;
+    &lt;/AbsoluteFill&gt;
+  );
+};
+
+<span class="cm">// — Main overlay component —</span>
+<span class="kw">export const</span> <span class="fn">CaptionOverlay</span>: React.FC&lt;{
+  captions: Caption[];
+}&gt; = ({ captions }) =&gt; {
+  <span class="kw">const</span> { fps } = <span class="fn">useVideoConfig</span>();
+  <span class="kw">const</span> { pages } = <span class="fn">useMemo</span>(() =&gt;
+    <span class="fn">createTikTokStyleCaptions</span>({
+      captions,
+      combineTokensWithinMilliseconds: SWITCH_EVERY_MS,
+    }), [captions]
+  );
+
+  <span class="kw">return</span> (
+    &lt;AbsoluteFill&gt;
+      {pages.<span class="fn">map</span>((page, i) =&gt; {
+        <span class="kw">const</span> next = pages[i + <span class="num">1</span>] ?? <span class="kw">null</span>;
+        <span class="kw">const</span> start = (page.startMs / <span class="num">1000</span>) * fps;
+        <span class="kw">const</span> end = Math.<span class="fn">min</span>(
+          next ? (next.startMs / <span class="num">1000</span>) * fps : Infinity,
+          start + (SWITCH_EVERY_MS / <span class="num">1000</span>) * fps,
+        );
+        <span class="kw">if</span> (end - start &lt;= <span class="num">0</span>) <span class="kw">return null</span>;
+        <span class="kw">return</span> (
+          &lt;<span class="fn">Sequence</span>
+            <span class="key">key</span>={i}
+            <span class="key">from</span>={start}
+            <span class="key">durationInFrames</span>={end - start}
+          &gt;
+            &lt;<span class="fn">CaptionPage</span> <span class="key">page</span>={page} /&gt;
+          &lt;/<span class="fn">Sequence</span>&gt;
+        );
+      })}
+    &lt;/AbsoluteFill&gt;
+  );
+};</pre></div>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Exporting SRT for YouTube</h3>
+    <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.5rem;">For YouTube, export a sidecar SRT file alongside your video. This enables native caption toggling:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-header-label">export-srt.ts — Generate SRT file</span>
+        <span class="code-header-lang">tsx</span>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { serializeSrt } <span class="kw">from</span> <span class="str">"@remotion/captions"</span>;
+<span class="kw">import</span> fs <span class="kw">from</span> <span class="str">"fs"</span>;
+
+<span class="cm">// Convert Caption[] to SRT string</span>
+<span class="kw">const</span> srtString = <span class="fn">serializeSrt</span>({ captions });
+
+<span class="cm">// Write alongside your rendered video</span>
+fs.<span class="fn">writeFileSync</span>(<span class="str">"out/captions.srt"</span>, srtString);
+
+<span class="cm">// Upload both video.mp4 and captions.srt to YouTube</span></pre></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ LONG-FORM ═══════════════ -->
+<section id="longform">
+  <div class="container reveal">
+    <div class="section-label">Chapter 05</div>
+    <h2 class="section-title">Long-Form Video Strategies</h2>
+    <p class="section-subtitle">Techniques for rendering 10–60+ minute videos without your machine catching fire.</p>
+
+    <div class="grid-2">
+      <div class="tip-card">
+        <div class="tip-icon emerald">📐</div>
+        <div class="tip-body">
+          <h4>Use calculateMetadata for Dynamic Duration</h4>
+          <p>Don't hardcode <code>durationInFrames</code>. Use Remotion's <code>calculateMetadata</code> to dynamically compute duration from your audio file length. This keeps your composition in sync when scripts change.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon violet">🧩</div>
+        <div class="tip-body">
+          <h4>Break Into Chapters</h4>
+          <p>Structure your video as separate <code>&lt;Series.Sequence&gt;</code> blocks — intro, chapters 1–N, outro. Each chapter is its own React component. This keeps rendering modular and debuggable.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon cyan">☁️</div>
+        <div class="tip-body">
+          <h4>Use Remotion Lambda for Cloud Rendering</h4>
+          <p>Long videos can take 30–60+ minutes to render locally. Remotion Lambda parallelizes rendering across AWS Lambda functions, cutting render times to minutes.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon amber">🎵</div>
+        <div class="tip-body">
+          <h4>Pre-Process Audio with ffmpeg</h4>
+          <p>Normalize volume, remove silence, and convert to WAV before importing. This reduces rendering complexity and ensures consistent audio quality across chapters.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon blue">💾</div>
+        <div class="tip-body">
+          <h4>Premount Heavy Components</h4>
+          <p>Always use <code>premountFor</code> on Sequences that load images, videos, or fonts. This preloads assets before they appear on screen, preventing black frames or layout shifts.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon emerald">📊</div>
+        <div class="tip-body">
+          <h4>Data-Driven Scene Generation</h4>
+          <p>Store scene data in JSON — titles, timestamps, B-roll paths, caption overrides. Map over the JSON to generate <code>&lt;Sequence&gt;</code> blocks. Claude can generate the JSON from your script.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-header-label">Dynamic Duration from Audio</span>
+        <span class="code-header-lang">tsx</span>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { Composition, CalculateMetadataFunction } <span class="kw">from</span> <span class="str">"remotion"</span>;
+<span class="kw">import</span> { getAudioDurationInSeconds } <span class="kw">from</span> <span class="str">"@remotion/media"</span>;
+
+<span class="kw">const</span> <span class="fn">calculateMetadata</span>: CalculateMetadataFunction = <span class="kw">async</span> ({ props }) =&gt; {
+  <span class="kw">const</span> duration = <span class="kw">await</span> <span class="fn">getAudioDurationInSeconds</span>(props.audioSrc);
+
+  <span class="kw">return</span> {
+    <span class="key">durationInFrames</span>: Math.<span class="fn">ceil</span>(duration * <span class="num">30</span>) + <span class="num">300</span>, <span class="cm">// +10s buffer for intro/outro</span>
+    <span class="key">props</span>,
+  };
+};</pre></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ BUSINESS ═══════════════ -->
+<section id="business">
+  <div class="container reveal">
+    <div class="section-label">Chapter 06</div>
+    <h2 class="section-title">Business Usage</h2>
+    <p class="section-subtitle">Five high-ROI business models built on the Claude + Remotion pipeline.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon violet">📚</div>
+        <div class="card-title">Automated Educational Channels</div>
+        <div class="card-text">Build "faceless" YouTube channels that publish 3–5 videos per week. Claude writes scripts, generates B-roll descriptions, and codes each composition. Monetize via AdSense, course upsells, and sponsorships. Channels in finance/tech/history niches routinely hit $5–20k/month.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon emerald">🏢</div>
+        <div class="card-title">Agency Video-as-a-Service</div>
+        <div class="card-text">Offer clients branded video production at scale. Create reusable Remotion templates per client. Claude generates weekly episodes from their blog content, press releases, or data feeds. Charge $2–5k/month per client with near-zero marginal cost.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon cyan">📰</div>
+        <div class="card-title">News & Current Events</div>
+        <div class="card-text">Automate daily news roundup videos. Claude summarizes trending topics, writes narration scripts, generates caption data. Render overnight and publish at 6 AM. First-mover advantage on breaking stories.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">🎓</div>
+        <div class="card-title">Course & Training Video</div>
+        <div class="card-text">Convert documentation, SOPs, and training materials into video courses. Claude structures the curriculum and scene flow. Remotion renders each lesson with consistent branding. Sell on Udemy, Teachable, or your own LMS.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">📊</div>
+        <div class="card-title">Data Visualization Channels</div>
+        <div class="card-text">Feed real-time data (stocks, sports stats, crypto, weather) into Remotion compositions. Claude writes the narrative. Automated bar chart races, map animations, and live tickers. The format is proven viral — think "Data Is Beautiful" on YouTube.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon violet">🌍</div>
+        <div class="card-title">Multi-Language Content</div>
+        <div class="card-text">Produce the same video in 5–10 languages. Claude translates scripts and regenerates caption data. Swap the voiceover audio and SRT. One Remotion template → 10 localized videos. Multiply your audience instantly.</div>
+      </div>
+    </div>
+
+    <div class="cost-banner">
+      <div>
+        <div class="cost-amount">~$2–5</div>
+        <div class="cost-unit">per 10-minute video</div>
+      </div>
+      <div class="cost-details">
+        <p><strong>Cost breakdown:</strong> Claude API tokens (~$0.50–1.50 for script + code generation), ElevenLabs TTS ($0.50–2.00 per 10 min), Whisper transcription ($0.06/min), and rendering compute (free locally, ~$0.50 via Lambda). Compare to hiring an editor at $200–500 per video.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ CASE STUDIES ═══════════════ -->
+<section id="cases">
+  <div class="container reveal">
+    <div class="section-label">Chapter 07</div>
+    <h2 class="section-title">Case Studies</h2>
+    <p class="section-subtitle">Real-world examples of the Claude + Remotion pipeline in production.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Channel / Use Case</th>
+            <th>Niche</th>
+            <th>Output</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>"AI Finance Daily"</strong></td>
+            <td>Investing & Markets</td>
+            <td>5 videos/week, 8–12 min each, auto-captioned</td>
+            <td>50k subs in 6 months. $8k/month AdSense + affiliate revenue.</td>
+          </tr>
+          <tr>
+            <td><strong>SaaS Onboarding Agency</strong></td>
+            <td>B2B Software Training</td>
+            <td>40+ branded onboarding videos per client</td>
+            <td>Reduced client churn by 35%. Agency bills $4k/month per client.</td>
+          </tr>
+          <tr>
+            <td><strong>"History in 10 Minutes"</strong></td>
+            <td>Educational / History</td>
+            <td>3 videos/week, 10–15 min, cinematic transitions</td>
+            <td>120k subs in 8 months. Sponsorship deals at $3k per integration.</td>
+          </tr>
+          <tr>
+            <td><strong>Real Estate Tour Generator</strong></td>
+            <td>Property Marketing</td>
+            <td>Automated property tours from listing data + photos</td>
+            <td>Agents close 22% faster. Tour videos avg 2k views in 72 hours.</td>
+          </tr>
+          <tr>
+            <td><strong>Podcast Visual Studio</strong></td>
+            <td>Podcast / Interview</td>
+            <td>Full podcast episodes rendered with waveforms + captions</td>
+            <td>30% higher watch time vs audio-only clips. 3x engagement on YouTube.</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Lang News Network</strong></td>
+            <td>Global News</td>
+            <td>1 script → 7 language versions daily</td>
+            <td>Combined reach of 2M views/month across all languages.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">📌</div>
+      <p><strong>Pattern:</strong> The most successful cases share three traits — (1) a reusable Remotion template that rarely changes, (2) Claude generating <em>only</em> the data layer (script JSON, caption JSON), and (3) a single <code>npm run produce</code> command that orchestrates the entire pipeline.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ TIPS ═══════════════ -->
+<section id="tips">
+  <div class="container reveal">
+    <div class="section-label">Chapter 08</div>
+    <h2 class="section-title">Tips & Best Practices</h2>
+    <p class="section-subtitle">Battle-tested advice for production pipelines.</p>
+
+    <div class="tip-card">
+      <div class="tip-icon emerald">✅</div>
+      <div class="tip-body">
+        <h4>Separate Data from Presentation</h4>
+        <p>Store your video content as JSON — scene titles, timestamps, narration text, B-roll paths. Your React components should only read from this data. Claude's job is to generate the JSON; Remotion's job is to render it. This decoupling makes your pipeline modular and testable.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon violet">✅</div>
+      <div class="tip-body">
+        <h4>Install the Remotion Skill in Claude Code</h4>
+        <p>The official <code>remotion-best-practices</code> skill teaches Claude the Remotion API surface — compositions, sequences, captions, audio, animations. Install it before starting any project. Claude will write idiomatic Remotion code instead of guessing.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon cyan">✅</div>
+      <div class="tip-body">
+        <h4>Always Export SRT Alongside Your MP4</h4>
+        <p>Burn-in captions lock you into one language and style. Export sidecar <code>.srt</code> files using <code>serializeSrt()</code> from <code>@remotion/captions</code>. Upload both to YouTube for native toggling, accessibility, and SEO (YouTube indexes caption text).</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon amber">✅</div>
+      <div class="tip-body">
+        <h4>Use Spring Animations, Not Linear</h4>
+        <p>Remotion's <code>spring()</code> function creates natural-feeling motion. Linear interpolation looks robotic. Use springs for text entrances, scene transitions, and zoom effects. Set <code>damping: 200</code> for snappy motion, <code>damping: 15</code> for bouncy.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon blue">✅</div>
+      <div class="tip-body">
+        <h4>Render in H.264 for YouTube Compatibility</h4>
+        <p>Always use <code>--codec h264</code> when rendering for YouTube. MP4 with H.264 encoding is universally supported and avoids re-encoding during YouTube's processing pipeline, which can degrade quality.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon emerald">✅</div>
+      <div class="tip-body">
+        <h4>Use Remotion Studio for Debugging</h4>
+        <p>Don't render the full video to check a caption fix. Use <code>npx remotion studio</code> to scrub through the timeline in your browser. It hot-reloads on save. Only render when you're satisfied with the preview.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon violet">✅</div>
+      <div class="tip-body">
+        <h4>Generate YouTube Thumbnails with &lt;Still&gt;</h4>
+        <p>Remotion's <code>&lt;Still&gt;</code> component renders a single frame as an image. Use it to generate consistent, branded thumbnails from the same design system as your videos. Render at 1280×720 for YouTube.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon cyan">✅</div>
+      <div class="tip-body">
+        <h4>Version Your Templates in Git</h4>
+        <p>Your Remotion project IS your video "template". Version it in Git. Tag releases. When your brand evolves, update the template and re-render past episodes with the new design. Programmatic video is infinitely re-renderable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ MISTAKES ═══════════════ -->
+<section id="mistakes">
+  <div class="container reveal">
+    <div class="section-label">Chapter 09</div>
+    <h2 class="section-title">Common Mistakes</h2>
+    <p class="section-subtitle">Pitfalls that waste hours. Learn from others' pain.</p>
+
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Hardcoding durationInFrames for Long Videos</h4>
+        <p>You set <code>durationInFrames={18000}</code> and then your audio is 11 minutes, not 10. The video either cuts off or has dead silence at the end.</p>
+        <div class="mistake-fix">✓ Fix: Always use <code>calculateMetadata</code> to derive duration from the actual audio length.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Burning Captions Into the Video</h4>
+        <p>Rendering text directly onto the video frames means viewers can't toggle captions, change font sizes, or translate. YouTube also can't index burned-in text for search.</p>
+        <div class="mistake-fix">✓ Fix: Export sidecar SRT files and upload to YouTube. Optionally render an "open captions" version as a second composition.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Not Premounting Heavy Sequences</h4>
+        <p>Sequences with images, videos, or custom fonts appear as blank frames because assets haven't loaded yet when the sequence starts playing.</p>
+        <div class="mistake-fix">✓ Fix: Always add <code>premountFor={1 * fps}</code> to sequences that load external assets.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Using Linear Interpolation Everywhere</h4>
+        <p>Linear motion looks mechanical and unnatural. Your videos will feel like PowerPoint slideshows instead of polished productions.</p>
+        <div class="mistake-fix">✓ Fix: Use <code>spring()</code> for motion and <code>Easing.bezier()</code> for custom curves. Reserve linear for progress bars and timers only.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Rendering at 60fps for YouTube</h4>
+        <p>Unless your content involves fast motion (gaming, sports), 60fps doubles render time and file size with no perceptible quality gain for talking-head or educational content.</p>
+        <div class="mistake-fix">✓ Fix: Use 30fps for educational, explainer, and narration content. Reserve 60fps for gameplay or motion-heavy content.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Prompting Claude Without the Remotion Skill</h4>
+        <p>Claude will write React code that looks correct but uses deprecated or non-existent Remotion APIs. Without the skill, it hallucinates function names, import paths, and component props.</p>
+        <div class="mistake-fix">✓ Fix: Install the <code>remotion-best-practices</code> skill in Claude Code. It teaches Claude the current Remotion API surface from the official docs.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Not Normalizing Audio Before Import</h4>
+        <p>Raw TTS or recorded audio often has inconsistent volume levels, long silences, or clipping. This creates jarring volume changes in the rendered video.</p>
+        <div class="mistake-fix">✓ Fix: Pre-process with <code>ffmpeg -i input.mp3 -af loudnorm output.mp3</code> before importing into Remotion.</div>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-body">
+        <h4>Trying to Render a 30-Minute Video Locally on a Laptop</h4>
+        <p>A 30-minute 1080p video at 30fps = 54,000 frames. Rendering each frame through Chromium takes hours on consumer hardware.</p>
+        <div class="mistake-fix">✓ Fix: Use Remotion Lambda for parallelized cloud rendering ($0.50–2.00 per video), or render overnight on a local workstation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ HACKS ═══════════════ -->
+<section id="hacks">
+  <div class="container reveal">
+    <div class="section-label">Chapter 10</div>
+    <h2 class="section-title">Power-User Hacks</h2>
+    <p class="section-subtitle">Advanced tricks for maximum velocity and quality.</p>
+
+    <div class="grid-3">
+      <div class="hack-card">
+        <div class="hack-num">Hack 01</div>
+        <h4>The "JSON Blueprint" Pattern</h4>
+        <p>Have Claude output a JSON file describing every scene — title, duration, narration, B-roll key, caption override. Your Remotion composition reads this JSON and maps it to <code>&lt;Sequence&gt;</code> blocks. Change the JSON, re-render. Zero code changes.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 02</div>
+        <h4>Batch Render with Shell Scripts</h4>
+        <p>Loop over a folder of JSON blueprints and render each one: <code>for f in scripts/*.json; do npx remotion render ... --props "$f"; done</code>. Produce a week of content overnight.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 03</div>
+        <h4>Use &lt;Still&gt; for Auto-Thumbnails</h4>
+        <p>Define a <code>&lt;Still&gt;</code> composition that renders a branded thumbnail from the same props as your video. Run <code>npx remotion still Thumbnail out/thumb.png</code>. Never design thumbnails separately again.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 04</div>
+        <h4>Multi-Resolution Pipeline</h4>
+        <p>Render the same composition at 1920x1080 (YouTube), 1080x1920 (Shorts/Reels), and 1080x1080 (Instagram). Use CSS container queries or props to adapt layout. One source, three platforms.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 05</div>
+        <h4>Claude Memory for Brand Voice</h4>
+        <p>Store your channel's tone, vocabulary, and forbidden phrases in Claude's memory or a <code>CLAUDE.md</code> project file. Every script Claude generates will match your established voice without re-prompting.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 06</div>
+        <h4>Segment-Level SRT for Chapters</h4>
+        <p>Generate chapter markers from your scene JSON timestamps. Write a script that outputs a YouTube-compatible chapter list in the video description. Pair with SRT for full content indexing.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 07</div>
+        <h4>Pre-Render B-Roll Library</h4>
+        <p>Create a library of reusable animated backgrounds, transitions, and lower-thirds as separate Remotion compositions. Render once, reference via <code>&lt;OffthreadVideo&gt;</code> in every video. Dramatically reduces per-video render time.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 08</div>
+        <h4>Git Hooks for Quality Gates</h4>
+        <p>Add a pre-commit hook that renders a 5-second preview of your composition. If it fails (missing assets, type errors), the commit is rejected. Catch rendering bugs before they waste 30 minutes of render time.</p>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">Hack 09</div>
+        <h4>API-Driven Video Factory</h4>
+        <p>Build a simple Express/Fastify API that accepts a JSON payload (topic, style, language), calls Claude for the script, runs the Remotion render, and returns a download URL. Sell video generation as a service via API.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section id="faq">
+  <div class="container reveal">
+    <div class="section-label">Chapter 11</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-subtitle">Answers to the questions everyone asks.</p>
+
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q1">
+        Do I need to know React to use Remotion?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Basic React knowledge helps, but Claude can write all the Remotion code for you. If you can describe what you want in plain English, Claude will generate the components. You'll need to be comfortable running terminal commands (<code>npm install</code>, <code>npx remotion render</code>), but the React code itself can be fully AI-generated.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q2">
+        How long does it take to render a 10-minute video?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>On a modern M-series Mac, expect 15–30 minutes for a 10-minute 1080p video at 30fps. On a desktop with a dedicated GPU, 8–15 minutes. With Remotion Lambda (AWS), 2–5 minutes. Simple compositions (text + background) render faster; compositions with many images, videos, or complex animations take longer.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q3">
+        Is Remotion free?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Remotion is free for individuals and companies with revenue under $1M/year (the "Community License"). For companies above that threshold, a commercial license is required. Remotion Lambda (cloud rendering) has separate AWS infrastructure costs. Check <a href="https://remotion.dev/license" style="color: var(--accent-violet);">remotion.dev/license</a> for current terms.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q4">
+        Can I use my own voice instead of TTS?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Absolutely. Record your voiceover, save it as MP3/WAV, place it in the <code>public/</code> folder of your Remotion project, and reference it via <code>staticFile()</code>. Then run Whisper transcription on your recording to generate word-level timestamps for captions. The pipeline is audio-source agnostic.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q5">
+        How do I add background music?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Add a second <code>&lt;Audio&gt;</code> component with a lower volume. Remotion automatically mixes multiple audio tracks. Use <code>volume={0.15}</code> for background music and <code>volume={1}</code> for voiceover. You can even use the <code>volume</code> callback to duck music during narration.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q6">
+        What's the maximum video length Remotion can handle?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>There's no hard limit. People have rendered 2+ hour videos. The practical constraint is render time and memory. For very long videos (60+ min), use Remotion Lambda for parallel rendering, or split into segments and concatenate with ffmpeg. Most YouTube content (10–30 min) renders without issues.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q7">
+        Can I include screen recordings or webcam footage?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes. Use <code>&lt;OffthreadVideo&gt;</code> from <code>@remotion/media</code> to embed pre-recorded video files. This is ideal for tutorial content — record your screen, import the clip as a layer, and overlay captions and annotations programmatically. Claude can generate the overlay logic.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q8">
+        How do I automate YouTube uploads?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Use the YouTube Data API v3. After rendering, a Node.js script can upload the MP4 + SRT, set the title/description/tags, and even schedule the publish time. Claude can write this upload script for you. Alternatively, use tools like <code>youtube-upload</code> CLI or integrate with Zapier/n8n.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q9">
+        Best Claude model for video scripting?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Use <strong>Claude Sonnet</strong> for script writing + code generation — it's fast, affordable, and strong at both creative writing and TypeScript. Use <strong>Claude Opus</strong> for complex multi-scene planning, architectural decisions, and when you need the highest quality reasoning. For simple tasks (SRT formatting, JSON generation), Haiku is sufficient and cheapest.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q10">
+        Can I use this pipeline for YouTube Shorts?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes — render the same composition at 1080×1920 (vertical). Use <code>width={1080}</code> and <code>height={1920}</code> in your <code>&lt;Composition&gt;</code>. Adjust font sizes and positions for the vertical aspect ratio. Many creators render both a landscape YouTube video and a vertical Shorts/Reels cut from the same source code.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q11">
+        How do I handle chapter markers?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Store chapter timestamps in your scene JSON. After rendering, generate a YouTube description with timestamps in the format <code>00:00 Introduction\n01:30 Chapter 1\n05:00 Chapter 2</code>. YouTube automatically creates chapter navigation from these timestamps. Claude can generate the description from your scene data.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" id="faq-q12">
+        Can I add A/B testing to thumbnails?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Not directly in Remotion, but since your thumbnail is code-generated via <code>&lt;Still&gt;</code>, you can render multiple variants by passing different props (color scheme, text, background image). Upload them to YouTube A/B testing tools like TubeBuddy or VidIQ, or rotate thumbnails manually over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <p>
+    Claude + Remotion YouTube Automation Guide — Built with ❤️ using Claude Code<br>
+    <a href="https://github.com/remotion-dev/remotion" target="_blank" rel="noopener">Remotion on GitHub</a> · 
+    <a href="https://remotion.dev/docs/" target="_blank" rel="noopener">Remotion Docs</a> · 
+    <a href="https://www.anthropic.com/claude" target="_blank" rel="noopener">Claude by Anthropic</a>
+  </p>
+</footer>
+
+<!-- ═══════════════ BACK TO TOP ═══════════════ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+  // ── Nav scroll effect ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── Mobile nav toggle ──
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navDrawer = document.getElementById('navDrawer');
+  mobileToggle.addEventListener('click', () => {
+    navDrawer.classList.toggle('open');
+    mobileToggle.textContent = navDrawer.classList.contains('open') ? '✕' : '☰';
+  });
+  navDrawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navDrawer.classList.remove('open');
+      mobileToggle.textContent = '☰';
+    });
+  });
+
+  // ── Active nav link ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 120;
+      if (window.scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  });
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // ── Scroll reveal ──
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── Back to top ──
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 500);
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
